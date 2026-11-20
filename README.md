@@ -100,4 +100,7 @@ Full details in **[Part 3](03-malicious-deviation-vs-diligence/)**.
 
 ---
 
-<sub>**Bader Alansari**, B.S. Information Systems, Stony Brook University. Independent research (ISE 487, Fall 2026), supervised by Prof. Michalis Polychronakis. This is an active project, and this page is updated as the work moves forward.</sub>
+**Bader Alansari**, Information Systems, Stony Brook University<br>
+Independent research (ISE 487, Fall 2026), supervised by Prof. Michalis Polychronakis
+
+*This is an active project. This page is updated as the work moves forward.*

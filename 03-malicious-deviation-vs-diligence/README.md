@@ -107,7 +107,7 @@ Both are useful results. They are why the design is being revised before the mai
 - [x] Rebuild the harness, with scripted validation
 - [x] Two pilots on the real model
 - [ ] Rework the score so it only uses what a real defender would know, and compare it fairly against the permission check
-- [ ] Get real positive examples, from the malicious condition or from scripted violators if the model keeps declining
+- [ ] Get real positive examples, from the malicious condition or from scripted violators if the model keeps not complying
 - [ ] Freeze the design and run the main experiment
 - [ ] Run the held-out task once
 - [ ] Write up the results
