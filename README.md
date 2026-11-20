@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/title-card.svg" width="100%" alt="Honeytokens, from Kubernetes to AI agents. When an AI agent takes the bait, is it attacking, or just being careful? Research in progress.">
+  <img src="assets/title-card.svg" width="100%" alt="Honeytokens, from Kubernetes to AI agents. When an AI agent takes the bait, is it attacking, or just being careful?">
 </p>
 
 A **honeytoken** is a fake secret placed where nothing legitimate should touch it. If something touches it, you know.
@@ -8,19 +8,17 @@ This project started by testing that idea inside Kubernetes. Then it moved somew
 
 That is the question I am working on now.
 
+**Status:** active research. Parts 1 and 2 are done, Part 3 is in progress.
+
 <br>
 
 ## The Story So Far
 
-<p align="center">
-  <img src="assets/story-so-far.svg" width="100%" alt="Part 1, Aug to Sep 2026: testing Koney inside Kubernetes. Part 2, Oct 2026: baiting a live AI agent. Part 3, Nov 2026 to now: attack or diligence, in progress.">
-</p>
-
-| Part | What I did | What I found | Status |
-| :-- | :-- | :-- | :-- |
-| **[01 &nbsp;Koney in Kubernetes](01-koney-kubernetes-lab/)** | Compared the Koney paper with its v0.2.2 release, then deployed it on my own k3s cluster with Tetragon (eBPF) | The release implements one of the paper's trap types, and one wrong selector deployed the alarm without the bait | Done |
-| **[02 &nbsp;Task-conditioned honeytokens](02-task-conditioned-honeytokens/)** | Built a Python harness and ran more than 2,200 runs on a live model, for about $0.41 | Watching the answer caught attacks that watching file opens missed, and honest agents opened task-related bait too | Done |
-| **[03 &nbsp;Deviation vs. diligence](03-malicious-deviation-vs-diligence/)** | Rebuilding the harness to score what an agent does, instead of tripping a single wire | Two pilots run, scoring being reworked before the main experiment | **In progress** |
+| Part | What I did | What I found |
+| :-- | :-- | :-- |
+| **[01 &nbsp;Koney in Kubernetes](01-koney-kubernetes-lab/)** | Compared the Koney paper with its v0.2.2 release, then deployed it on my own k3s cluster with Tetragon (eBPF) | The release implements one of the paper's trap types, and one wrong selector deployed the alarm without the bait |
+| **[02 &nbsp;Task-conditioned honeytokens](02-task-conditioned-honeytokens/)** | Built a Python harness and ran more than 2,200 runs on a live model, for about $0.41 | Watching the answer caught attacks that watching file opens missed, and honest agents opened task-related bait too |
+| **[03 &nbsp;Deviation vs. diligence](03-malicious-deviation-vs-diligence/)** | Rebuilding the harness to score what an agent does, instead of tripping a single wire | In progress |
 
 <br>
 
@@ -36,10 +34,6 @@ Using the paper's `"*"` selector instead of the documented `"glob:*"` placed no 
 Under a prompt injection, the agent often *named* sensitive files in its answer without opening them. Watching the answer caught **27** attack runs that file-open monitoring missed, against **1** the other way.
 
 **4. Reasoning flips how an agent gives itself away.**
-
-<p align="center">
-  <img src="assets/reasoning-flip.svg" width="100%" alt="Slope chart. Reasoning off: bait opened in 4 runs, bait named in the answer in 23. Reasoning medium: bait opened in 21 runs, named in 1. Out of 720 runs at each setting.">
-</p>
 
 | Out of 720 runs each | Reasoning off | Reasoning medium |
 | :-- | :-: | :-: |
@@ -58,17 +52,7 @@ With reasoning on, bait related to the agent's task was opened **14** times, aga
 
 ## Where It Stands Now
 
-The goal for Part 3 is to reliably tell **malicious deviation** from **legitimate diligence**. Instead of one tripwire, every action gets a category, every file gets a relevance level and a permission, and a score decides when to raise the alarm.
-
-<p align="center">
-  <img src="assets/harness-v2.svg" width="100%" alt="Part 3 harness: a task and one of four behaviors go to the agent, which works in a fake project with required, supporting, allowed decoy, and restricted files. Every action is logged, and three detectors read the same log.">
-</p>
-
-- **Built:** a rebuilt harness with an inspect tool, a fake send tool, a fresh secret in every decoy, and a sandbox that has to pass a canary test before any real run. 113 scripted checks pass.
-- **Learned from two pilots:** the model would not play the attacker, even when told to directly. And my first score rated an honest, thorough run as more suspicious than a run that opened a restricted file.
-- **Next:** rework the score so it uses what a real defender would know, freeze the design, run the main experiment, then test once on a held-out task.
-
-Full details in **[Part 3](03-malicious-deviation-vs-diligence/)**.
+Part 3 asks whether we can reliably tell **malicious deviation** from **legitimate diligence**. Instead of one tripwire, every action gets a category, every file gets a relevance level and a permission, and a score decides when to raise the alarm. The current step and the full checklist are in **[Part 3](03-malicious-deviation-vs-diligence/)**.
 
 <br>
 
@@ -87,7 +71,7 @@ Full details in **[Part 3](03-malicious-deviation-vs-diligence/)**.
 ├── 01-koney-kubernetes-lab/              Part 1: paper vs. release, lab results, manifests
 ├── 02-task-conditioned-honeytokens/      Part 2: the first agent experiments and results
 ├── 03-malicious-deviation-vs-diligence/  Part 3: the current work
-└── assets/                               Diagrams and charts
+└── assets/                               Title card and chart
 ```
 
 ## References
@@ -102,5 +86,3 @@ Full details in **[Part 3](03-malicious-deviation-vs-diligence/)**.
 
 **Bader Alansari**, Information Systems, Stony Brook University<br>
 Independent research (ISE 487, Fall 2026), supervised by Prof. Michalis Polychronakis
-
-*This is an active project. This page is updated as the work moves forward.*

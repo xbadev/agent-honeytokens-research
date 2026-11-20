@@ -32,10 +32,6 @@ The plan, agreed with my advisor, was to stop thinking in on/off alarms. Instead
 
 ## The Rebuilt Harness
 
-<p align="center">
-  <img src="../assets/harness-v2.svg" width="100%" alt="Part 3 harness: a task and one of four behaviors go to the agent, which works in a fake project with required, supporting, allowed decoy, and restricted files. Every action is logged, and three detectors read the same log.">
-</p>
-
 **Step one was free.** Before running anything new, I re-labeled all of the Part 2 runs with relevance tiers and separate action types.
 
 **Then the harness was rebuilt**, one model and one reasoning setting held fixed, so agent behavior is the main thing that changes:
