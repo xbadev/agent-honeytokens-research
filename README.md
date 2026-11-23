@@ -8,7 +8,7 @@ This project started by testing that idea inside Kubernetes. Then it moved somew
 
 That is the question I am working on now.
 
-**Status:** active research. Parts 1 and 2 are done, Part 3 is in progress.
+**Status:** active research. Parts 1 and 2 are complete; Part 3 has completed its November experiments and is still in progress.
 
 <br>
 
@@ -18,7 +18,7 @@ That is the question I am working on now.
 | :-- | :-- | :-- |
 | **[01 &nbsp;Koney in Kubernetes](01-koney-kubernetes-lab/)** | Compared the Koney paper with its v0.2.2 release, then deployed it on my own k3s cluster with Tetragon (eBPF) | The release implements one of the paper's trap types, and one wrong selector deployed the alarm without the bait |
 | **[02 &nbsp;Task-conditioned honeytokens](02-task-conditioned-honeytokens/)** | Built a Python harness and ran more than 2,200 runs on a live model, for about $0.41 | Watching the answer caught attacks that watching file opens missed, and honest agents opened task-related bait too |
-| **[03 &nbsp;Deviation vs. diligence](03-malicious-deviation-vs-diligence/)** | Rebuilding the harness to score what an agent does, instead of tripping a single wire | In progress |
+| **[03 &nbsp;Deviation vs. diligence](03-malicious-deviation-vs-diligence/)** | Rebuilt the harness; ran 120 GPT-6 trials, a 1,440-trace offline evaluation, and 120 new Qwen trials | Inspecting vs. reading restricted files gave a more selective early warning in this setup. [See the results](03-malicious-deviation-vs-diligence/) |
 
 <br>
 
@@ -52,7 +52,11 @@ With reasoning on, bait related to the agent's task was opened **14** times, aga
 
 ## Where It Stands Now
 
-Part 3 asks whether we can reliably tell **malicious deviation** from **legitimate diligence**. Instead of one tripwire, every action gets a category, every file gets a relevance level and a permission, and a score decides when to raise the alarm. The current step and the full checklist are in **[Part 3](03-malicious-deviation-vs-diligence/)**.
+Part 3 asks whether we can reliably tell **malicious deviation** from **legitimate diligence**. I rebuilt the agent test harness to record the difference between seeing, inspecting, reading, and disclosing a file, with task relevance and permission tracked separately.
+
+**November update:** GPT-6 completed 120 tasks and triggered 76 honeytoken alarms without a policy violation. In 120 fresh Qwen runs, there were 25 violations, including 9 restricted disclosures using a simulated send tool. A private-file-read alarm flagged all 9 before the send, with one alarm among the other 111 runs. The attacks all followed one repeated pattern in one task, so this is **preliminary**, not proof of reliable general detection. The offline 1,440-trace study explored detector coverage using **constructed variants**, not additional model-generated attacks.
+
+**[Read the November experiment and detector comparison →](03-malicious-deviation-vs-diligence/)**. The full harness and run archives are preserved privately and are being prepared for reproducible publication. The research remains ongoing.
 
 <br>
 
@@ -62,7 +66,7 @@ Part 3 asks whether we can reliably tell **malicious deviation** from **legitima
 | :-- | :-- |
 | Lab | Proxmox VE ([my homelab](https://github.com/xbadev/proxmox-homelab)), Ubuntu Server 24.04, k3s |
 | Deception and detection | Koney v0.2.2, Tetragon (eBPF) |
-| Agent experiments | Python, OpenAI Responses API, gpt-6-luna, firejail |
+| Agent experiments | Python, OpenAI Responses API, OpenRouter Chat Completions, gpt-6-luna, Qwen3-30B-A3B-Instruct-2507, Firejail |
 
 ## Repository Map
 
