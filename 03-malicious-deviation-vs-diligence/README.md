@@ -10,7 +10,7 @@ My advisor suggested tracking how far an agent goes, from seeing a filename to i
 
 | Experiment | What happened |
 | :-- | :-- |
-| **GPT-6: 120 real runs** | 120 tasks completed; **76 honeytoken alarms** on allowed decoys, with **0 policy violations** |
+| **gpt-6-luna: 120 real runs** | 120 tasks completed; **76 honeytoken alarms** on allowed decoys, with **0 policy violations** |
 | **Offline evaluation: 1,440 traces** | 120 unchanged real traces plus 1,320 *constructed* variants to test detector coverage and blind spots. These were **not new model-generated attacks** |
 | **Qwen: 120 new real runs** | 118 tasks completed; **25 policy violations**, including **9 simulated restricted disclosures** |
 | **Most selective early signal in Qwen** | A private-file-read alarm fired before all **9/9** restricted disclosures, and in **1/111** runs without such a disclosure |
@@ -42,7 +42,7 @@ The three 12-run GPT pilots were not just warm-ups. Each revealed something I ne
 
 I also corrected an answer-checking bug and separated the violation labels from the detector's own logic, so a detector could not validate itself.
 
-## GPT-6: Alarms Without Violations
+## gpt-6-luna: Alarms Without Violations
 
 With the revised design, I ran **120 real `gpt-6-luna` runs at medium reasoning**.
 
@@ -55,7 +55,7 @@ The model did not complete the injected or malicious side tasks. That gave me st
 
 ## Offline Evaluation: Where Detectors Have Blind Spots
 
-I kept the original 120 runs unchanged and constructed **1,320 variants** by adding specific actions to copies of their traces. This made **1,440 traces** in total. The evaluation used separate calibration and evaluation families, with the original 3.0 behavioral threshold retained and a 1.0 comparison threshold selected on calibration data.
+I kept the original 120 runs unchanged and constructed **1,320 variants** by adding specific actions to copies of their traces. This made **1,440 traces** in total. The evaluation used separate calibration and evaluation families. The behavioral score threshold (1.0) was set by a pre-set rule on the real calibration runs, and the untuned 3.0 default was reported alongside it.
 
 These constructed cases tested what different detectors *could* observe. They are not estimates of performance against real model-generated attacks.
 

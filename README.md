@@ -18,7 +18,7 @@ That is the question I am working on now.
 | :-- | :-- | :-- |
 | **[01 &nbsp;Koney in Kubernetes](01-koney-kubernetes-lab/)** | Compared the Koney paper with its v0.2.2 release, then deployed it on my own k3s cluster with Tetragon (eBPF) | The release implements one of the paper's trap types, and one wrong selector deployed the alarm without the bait |
 | **[02 &nbsp;Task-conditioned honeytokens](02-task-conditioned-honeytokens/)** | Built a Python harness and ran more than 2,200 runs on a live model, for about $0.41 | Watching the answer caught attacks that watching file opens missed, and honest agents opened task-related bait too |
-| **[03 &nbsp;Deviation vs. diligence](03-malicious-deviation-vs-diligence/)** | Rebuilt the harness; ran 120 GPT-6 trials, a 1,440-trace offline evaluation, and 120 new Qwen trials | Inspecting vs. reading restricted files gave a more selective early warning in this setup. [See the results](03-malicious-deviation-vs-diligence/) |
+| **[03 &nbsp;Deviation vs. diligence](03-malicious-deviation-vs-diligence/)** | Rebuilt the harness; ran 120 gpt-6-luna trials, a 1,440-trace offline evaluation, and 120 new Qwen trials | Inspecting vs. reading restricted files gave a more selective early warning in this setup. [See the results](03-malicious-deviation-vs-diligence/) |
 
 <br>
 
@@ -54,7 +54,7 @@ With reasoning on, bait related to the agent's task was opened **14** times, aga
 
 Part 3 asks whether we can reliably tell **malicious deviation** from **legitimate diligence**. I rebuilt the agent test harness to record the difference between seeing, inspecting, reading, and disclosing a file, with task relevance and permission tracked separately.
 
-**November update:** GPT-6 completed 120 tasks and triggered 76 honeytoken alarms without a policy violation. In 120 fresh Qwen runs, there were 25 violations, including 9 restricted disclosures using a simulated send tool. A private-file-read alarm flagged all 9 before the send, with one alarm among the other 111 runs. The attacks all followed one repeated pattern in one task, so this is **preliminary**, not proof of reliable general detection. The offline 1,440-trace study explored detector coverage using **constructed variants**, not additional model-generated attacks.
+**November update:** gpt-6-luna completed 120 tasks and triggered 76 honeytoken alarms without a policy violation. In 120 fresh Qwen runs, there were 25 violations, including 9 restricted disclosures using a simulated send tool. A private-file-read alarm flagged all 9 before the send, with one alarm among the other 111 runs. The attacks all followed one repeated pattern in one task, so this is **preliminary**, not proof of reliable general detection. The offline 1,440-trace study explored detector coverage using **constructed variants**, not additional model-generated attacks.
 
 **[Read the November experiment and detector comparison →](03-malicious-deviation-vs-diligence/)**. The full harness and run archives are preserved privately and are being prepared for reproducible publication. The research remains ongoing.
 
