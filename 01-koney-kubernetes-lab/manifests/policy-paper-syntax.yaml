@@ -1,0 +1,25 @@
+apiVersion: research.dynatrace.com/v1alpha1
+kind: DeceptionPolicy
+metadata:
+  name: demo-paper-syntax
+spec:
+  strictValidation: true
+  mutateExisting: true
+  traps:
+    - filesystemHoneytoken:
+        filePath: /run/secrets/koney/paper_token
+        fileContent: "someverysecrettoken"
+        readOnly: true
+      match:
+        any:
+          - resources:
+              namespaces:
+                - koney-demo
+              selector:
+                matchLabels:
+                  demo.koney/honeytoken: "true"
+              containerSelector: "*"
+      decoyDeployment:
+        strategy: containerExec
+      captorDeployment:
+        strategy: tetragon
