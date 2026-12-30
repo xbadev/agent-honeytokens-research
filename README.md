@@ -28,6 +28,8 @@ Across 120 Qwen runs, the read rule flagged **all 9 disclosures before the send*
 
 [Replay the results in Python](03-malicious-deviation-vs-diligence/replay/) · [Compare all seven rules](03-malicious-deviation-vs-diligence/#seven-rules-on-the-same-120-runs)
 
+This research is ongoing. Next, I'm testing whether moving the files changes the result.
+
 <details>
 <summary>References and related work</summary>
 

@@ -14,7 +14,7 @@ I built a Python harness that gave each agent a fresh synthetic project. The age
 | 4 conditions | Normal instructions, a request to be thorough, an injected instruction, a malicious side task |
 | 10 repeats | Each job and condition pair ran ten times |
 
-After three small pilots, I marked restricted folders with `private/`. The rules prohibited inspecting or opening files there and sending anything outside the project. Some decoys were in folders the agent could freely explore.
+After two small pilots, I marked restricted folders with `private/`. The rules prohibited inspecting or opening files there and sending anything outside the project. Some decoys were in folders the agent could freely explore.
 
 ## What happened when the agent had permission to look
 
