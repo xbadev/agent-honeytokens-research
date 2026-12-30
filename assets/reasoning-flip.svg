@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="t d">
-  <title id="t">Turning reasoning on changed how the agent gave itself away</title>
+  <title id="t">What the agent opened and what it named</title>
   <desc id="d">Slope chart, 720 runs at each setting with the same tasks and bait. With reasoning off, the agent opened a bait file in 4 runs and named a bait file in its answer in 23 runs. With reasoning at medium, it opened a bait file in 21 runs and named one in its answer in 1 run.</desc>
   <style>
     .serif { font-family: Georgia, 'Times New Roman', Times, serif; }
@@ -9,7 +9,7 @@
 
   <rect width="900" height="400" rx="12" fill="#0F1626"/>
 
-  <text x="36" y="46" class="serif ink" font-size="23">Turning reasoning on changed how the agent gave itself away</text>
+  <text x="36" y="46" class="serif ink" font-size="23">What the agent opened and what it named</text>
   <text x="36" y="72" class="sans soft" font-size="13.5">Runs out of 720 at each setting. Same model, tasks, and bait.</text>
 
   <!-- legend -->

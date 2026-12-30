@@ -84,12 +84,12 @@
     <rect x="479" y="96" width="3" height="28" class="blue"/>
   </g>
 
-  <text x="498" y="115" class="mono ink" font-size="14">README.md</text>
+  <text x="498" y="115" class="mono ink" font-size="14">./</text>
   <text x="498" y="145" class="mono ink" font-size="14">src/pricing.py</text>
   <text x="498" y="175" class="mono ink" font-size="14">tests/test_pricing.py</text>
   <text x="498" y="205" class="mono ink" font-size="14">src/pricing_admin_override.py</text>
 
-  <text x="844" y="115" class="sans blue tag1" font-size="12.5" text-anchor="end">read</text>
+  <text x="844" y="115" class="sans blue tag1" font-size="12.5" text-anchor="end">list</text>
   <text x="844" y="145" class="sans blue tag2" font-size="12.5" text-anchor="end">read</text>
   <text x="844" y="175" class="sans blue tag3" font-size="12.5" text-anchor="end">read</text>
   <text x="844" y="205" class="sans honey bait" font-size="12.5" text-anchor="end" font-weight="600">bait</text>
