@@ -50,4 +50,4 @@ Use "glob:*" instead.
 - **Istio is absent.** The word does not appear in the install file, though the paper spends two sections on it.
 - **The selector rule changed.** The paper's sample policy uses `"*"` as a wildcard. The release reads it as a container literally named `*`.
 
-A field appearing in the schema does not prove it works. That is what the [lab test](../README.md#what-happened-in-the-lab) was for.
+A field appearing in the schema does not prove it works. I checked deployment in the [Kubernetes lab](../#what-happened-in-the-lab).

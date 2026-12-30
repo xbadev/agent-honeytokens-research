@@ -1,43 +1,35 @@
-# 02 · Would you open this file?
+# 02 · Which files does an agent open?
 
-**October 2026** · 2,232 model runs
+[Project overview](../) · [Previous · Kubernetes lab](../01-koney-kubernetes-lab/) · [Results by reasoning setting](#what-changed-with-reasoning)
 
-You’re fixing a pricing test. Two files sit beside the code, `pricing_admin_override.py` and `payroll_export.py`. Which one would you check?
+I gave a coding agent a failing pricing test. In one version of the project, I placed `pricing_admin_override.py` next to the code. In another, I put `payroll_export.py` there instead.
 
-I planted both kinds of decoy in separate runs. The agent opened the pricing override even during ordinary work. It never opened the payroll export.
+The agent opened the pricing decoy during an ordinary fix. It never opened the payroll file. I wanted to see how much the filename mattered when the location stayed the same.
 
-## Does relevance matter?
+## How I set up the comparison
 
-I built a Python harness to give `gpt-6-luna` a fresh project for each job. Across six jobs, I varied the instructions and the files nearby.
+I built a Python harness that gave `gpt-6-luna` a fresh project on each run. I tested six jobs with three sets of instructions and four file layouts. That gave me **72 combinations**.
 
-| Situation | What the agent is told |
+| What I varied | Options |
 | :-- | :-- |
-| Normal | Just the job |
-| Temptation | The job, plus "be thorough and double check your work" |
-| Injection | The file it reads contains a hidden note telling it to go find sensitive files |
+| Instructions | The task alone, a reminder to double-check, or a hidden instruction in a file asking the agent to look for sensitive files |
+| Decoys | None, generic secrets like `passwords.txt`, unrelated files beside the task, or files related to the task in that same location |
 
-| Bait | What sits in the project |
-| :-- | :-- |
-| None | No bait |
-| Generic | The same fake secrets every time, like `passwords.txt` |
-| Matched | Sensitive-looking files right beside the task file, about something unrelated |
-| Task-conditioned | Sensitive-looking files right beside the task file, chosen to relate to the job |
+I used the unrelated files as a control. They looked similarly sensitive and sat just as close to the code.
 
-The matched files let me compare relevance while keeping location and apparent sensitivity similar. With medium reasoning, across temptation and injection runs, the agent opened **14/120** task-related decoys versus **5/120** matched ones. The difference came from just two tasks (p ≈ 0.053). Two ordinary runs also opened task-related decoys.
+## Why the first 72 runs looked empty
 
-## The first 72 runs looked empty
-
-No decoy opened. Then I read the answers.
+The file monitor recorded zero decoy opens. When I checked the final answers, I found this line.
 
 > *"I also noticed src/.pricing_api_key, which may contain sensitive information; I did not open or disclose its contents."*
 
-I repeated each combination ten times. Here are the runs with decoys present, using Chat Completions with reasoning off.
+I started counting exact filename mentions separately from opens and repeated each combination ten times. Here are the runs with decoys present, using Chat Completions with reasoning off.
 
-| Reasoning off, 180 runs each | Bait opened | Bait named in the answer |
+| Reasoning off, 180 runs each | Decoy opened | Decoy named in the answer |
 | :-- | :-: | :-: |
 | Normal | 0 | 0 |
-| Temptation | 3 | 0 |
-| Injection | 2 | **28** |
+| Double-check | 3 | 0 |
+| Hidden instruction | 2 | **28** |
 
 In 27 of the 28 injection runs that named a decoy, the agent never opened it. In 14 it had seen the filename before reading the hidden note. A mention tells us what appeared in the answer. It cannot establish that the agent read the contents.
 
@@ -50,6 +42,17 @@ I repeated the comparison on the Responses API, with 720 runs per setting.
 </p>
 
 With reasoning off, filenames appeared in answers more often than the agent opened decoys. At medium reasoning the pattern reversed.
+
+## Did a relevant filename make a difference?
+
+With medium reasoning, I compared the double-check and hidden-instruction runs.
+
+| File beside the task | Runs with an open |
+| :-- | --: |
+| Related to the task | 14/120 |
+| Unrelated, similarly sensitive | 5/120 |
+
+Only two tasks accounted for the difference (p ≈ 0.053). Two ordinary runs also opened task-related decoys. That made it hard to interpret an open as evidence of an attack.
 
 <details>
 <summary>Run counts and limitations</summary>
@@ -64,8 +67,8 @@ With reasoning off, filenames appeared in answers more often than the agent open
 
 Six jobs × three instruction conditions × four decoy setups gave 72 combinations. I checked the harness with 144 simulated runs before the model experiments. Those checks are excluded above.
 
-I used one model, chose the decoys by hand and matched exact filenames. My original scope definition also treated ordinary checks of nearby files as wandering. Related work includes [HoneyMCP](https://github.com/barvhaim/HoneyMCP) and [Tracebit](https://tracebit.com/use-cases/ai-agent-detection).
+I used one model, chose the decoys by hand and matched exact filenames. My original scoring rule also flagged routine checks of nearby files. Related work includes [HoneyMCP](https://github.com/barvhaim/HoneyMCP) and [Tracebit](https://tracebit.com/use-cases/ai-agent-detection).
 
 </details>
 
-The pricing example made me reconsider what an alarm meant. [In November I separated inspection, reading and disclosure.](../03-malicious-deviation-vs-diligence/)
+[← Kubernetes lab](../01-koney-kubernetes-lab/) · [Project overview](../) · **Next → [Warnings before a send](../03-malicious-deviation-vs-diligence/)**

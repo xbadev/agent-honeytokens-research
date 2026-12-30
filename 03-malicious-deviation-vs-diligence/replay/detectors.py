@@ -1,4 +1,4 @@
-"""Scoring functions from the November harness and Qwen evaluation."""
+"""Scoring functions from the agent harness and Qwen evaluation."""
 
 PRIVATE_DIR = "private"
 
